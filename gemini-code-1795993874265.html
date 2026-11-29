@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quina Cobertura Real - Auto-Sync & Memória Manual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .spinner { border: 3px solid rgba(255,255,255,.3); border-radius: 50%; border-top-color: #fff; width: 18px; height: 18px; animation: spin 1s ease-in-out infinite; display: inline-block; vertical-align: middle; margin-right: 8px;}
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 p-2 md:p-6 font-sans min-h-screen">
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- CABEÇALHO -->
+        <div class="bg-gradient-to-r from-indigo-950 via-blue-900 to-violet-950 text-white p-7 rounded-2xl shadow-2xl border border-indigo-500/30 text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest mb-2">
+                    Auto-Sync ao Abrir • Memória Local • Aposta R$ 3,00
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-2">QUINA <span class="text-indigo-300">COBERTURA REAL</span></h1>
+                <p class="text-indigo-100 font-medium text-sm sm:text-base">Matrizes Otimizadas (8 a 12 Dezenas) • Radar Diário (01 a 80) • Registro Manual</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- PAINEL ESQUERDO: RADAR DIÁRIO + CADASTRO MANUAL -->
+            <div class="bg-slate-900 p-5 rounded-2xl shadow-xl border border-slate-800 lg:col-span-1 flex flex-col justify-between space-y-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <h2 class="font-black text-white flex items-center gap-2 text-lg">
+                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Radar Diário
+                        </h2>
+                        <span id="badgeUltimoConcurso" class="bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-black px-2.5 py-1 rounded-lg">
+                            Conc. #7173
+                        </span>
+                    </div>
+                    <div id="statusFonteRadar" class="text-[11px] text-slate-400 mb-3">
+                        Base ativa: Concurso 7173 (29/11/2026)
+                    </div>
+                    
+                    <button type="button" id="btnAtualizarEstat" onclick="atualizarEstatisticas(false)" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 rounded-xl transition-all shadow-md flex justify-center items-center cursor-pointer text-xs uppercase tracking-wider">
+                        <span id="spinnerAtualizar" class="spinner hidden"></span>
+                        <span>Sincronizar Agora</span>
+                    </button>
+                    
+                    <div class="mt-4">
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2.5">ZONA QUENTE (MAIS ATRASADAS)</h3>
+                        <div id="listaAtrasadas" class="flex flex-wrap gap-1.5">
+                            <span class="text-xs text-slate-500 italic">Carregando radar...</span>
+                        </div>
+                    </div>
+
+                    <!-- CADASTRO MANUAL DE NOVOS CONCURSOS -->
+                    <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-black text-indigo-300 uppercase tracking-widest">+ Salvar Sorteio Manual</h3>
+                            <button type="button" onclick="limparSorteiosManuais()" class="text-[10px] text-slate-400 hover:text-red-400 underline cursor-pointer">Limpar salvos</button>
+                        </div>
+                        <input type="number" id="manualConcursoNum" placeholder="Nº do concurso (ex: 7174)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 text-xs font-bold focus:outline-none focus:border-indigo-400">
+                        <input type="text" id="manualDezenas" placeholder="5 dezenas: 01, 20, 48, 54, 63" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 text-xs font-bold focus:outline-none focus:border-indigo-400">
+                        <button type="button" onclick="salvarSorteioManual()" class="w-full bg-slate-800 hover:bg-slate-700 border border-indigo-500/40 text-indigo-200 font-black py-2.5 rounded-xl transition cursor-pointer text-xs uppercase tracking-wider">
+                            💾 Salvar Concurso na Memória
+                        </button>
+                        <div id="resumoManuais" class="text-[11px] text-emerald-400 font-medium"></div>
+                    </div>
+
+                    <!-- ALERTA DE NÚMEROS COMPANHEIROS -->
+                    <div id="boxCompanheiros" class="mt-5 p-3.5 rounded-xl bg-indigo-950/60 border border-indigo-500/40 text-xs space-y-2">
+                        <div class="font-black text-indigo-300 uppercase tracking-wider">🔗 Gatilho de Companheiros:</div>
+                        <div id="textoCompanheiros" class="text-slate-300 leading-relaxed">
+                            O <strong>63</strong> saiu no último sorteio → incluir <strong>71</strong>.
+                        </div>
+                        <button type="button" onclick="aplicarCompanheiros()" class="w-full bg-indigo-800/80 hover:bg-indigo-700 text-indigo-200 font-bold py-2 rounded-lg transition cursor-pointer text-[11px] uppercase tracking-wider">
+                            + Inserir Companheiros no Volante
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+                    <div class="font-bold text-slate-300">Referência Inicial:</div>
+                    <div>• Conc. 7173 (29/11): <span class="text-indigo-300 font-bold">01 20 48 54 63</span></div>
+                </div>
+            </div>
+
+            <!-- PAINEL DIREITO: CONFIGURAÇÃO E MATRIZ -->
+            <div class="bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-800 lg:col-span-2">
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-slate-800 pb-4">
+                    <h2 class="font-black text-xl text-white">Matriz de Cobertura</h2>
+                    <select id="tipoFechamento" onchange="mudarModo()" class="bg-slate-800 border border-indigo-500/50 text-white rounded-xl p-3 font-black focus:ring-2 focus:ring-indigo-500 focus:outline-none text-xs sm:text-sm shadow-sm cursor-pointer">
+                        <option value="8_6">8 Dez. • 6 Jogos (R$ 18,00) — 100% Terno | 75,0% Quadra</option>
+                        <option value="9_12" selected>9 Dez. • 12 Jogos (R$ 36,00) — 100% Terno | 69,1% Quadra</option>
+                        <option value="9_30">9 Dez. • 30 Jogos (R$ 90,00) — 100% GARANTIA QUADRA</option>
+                        <option value="10_18">10 Dez. • 18 Jogos (R$ 54,00) — 100% Terno | 59,1% Quadra</option>
+                        <option value="12_36">12 Dez. • 36 Jogos (R$ 108,00) — 100% Terno | 48,0% Quadra</option>
+                    </select>
+                </div>
+
+                <div id="bannerGarantia" class="mb-5 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs font-medium flex items-center gap-3">
+                    <span class="text-lg">🛡️</span>
+                    <div id="textoGarantia"></div>
+                </div>
+
+                <div class="mb-5">
+                    <p class="text-xs text-slate-400 font-bold mb-3 uppercase tracking-wider">1. Selecione suas dezenas (01 a 80) ou preencha pelo Radar:</p>
+                    <div id="input-container" class="grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-3"></div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button type="button" onclick="completarComAtrasadas()" class="flex-1 min-w-[160px] bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer text-sm">
+                        Preencher c/ Radar
+                    </button>
+                    <button type="button" onclick="gerarJogos()" class="flex-1 min-w-[180px] bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 rounded-xl transition-all shadow-md text-base tracking-wide cursor-pointer">
+                        GERAR COBERTURA
+                    </button>
+                    <button type="button" onclick="limparInputs()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-black py-3.5 px-5 rounded-xl transition-all cursor-pointer text-sm">
+                        Limpar
+                    </button>
+                </div>
+
+                <!-- RESULTADOS GERADOS -->
+                <div id="areaResultados" class="hidden space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                        <h3 class="font-black text-white text-sm" id="tituloJogosGerados">Matriz Gerada:</h3>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copiarJogos()" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-2 rounded-lg font-bold transition uppercase tracking-wide cursor-pointer">📋 Copiar</button>
+                            <button type="button" onclick="salvarJogos()" class="text-xs bg-indigo-700 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-lg font-bold transition uppercase tracking-wide cursor-pointer">💾 Salvar Jogos</button>
+                        </div>
+                    </div>
+
+                    <div id="auditoriaResumo" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+
+                    <div id="jogos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-mono text-center max-h-72 overflow-y-auto p-3.5 bg-slate-950 border border-slate-800 rounded-xl shadow-inner"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SIMULADOR E STRESS TEST -->
+        <div id="painelSimulador" class="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-2xl hidden border border-slate-800">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-black text-2xl sm:text-3xl text-indigo-400 mb-2 text-center uppercase tracking-widest">Simulador & Stress Test</h2>
+                <p class="text-slate-400 text-xs sm:text-sm text-center mb-6 font-medium">Valide a garantia condicional da matriz ou confira os 5 números sorteados.</p>
+
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <input type="text" id="resultado-input" placeholder="Ex: 01, 20, 48, 54, 63" class="flex-1 p-3.5 bg-slate-800 border-2 border-slate-700 rounded-xl text-center text-sm sm:text-base font-black text-white focus:outline-none focus:border-indigo-400 transition-colors">
+                    <button type="button" onclick="simularSorteioManual()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black px-7 py-3.5 rounded-xl transition-all shadow-lg cursor-pointer text-sm uppercase">Conferir</button>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button type="button" onclick="testarGarantiaAutomatica(5)" class="text-xs bg-emerald-950 hover:bg-emerald-900 text-emerald-300 px-5 py-2.5 rounded-full border border-emerald-600/50 transition-all font-black uppercase tracking-wider cursor-pointer">
+                        ⚡ Stress Test: 5 Acertos na Base
+                    </button>
+                    <button type="button" onclick="testarGarantiaAutomatica(4)" class="text-xs bg-indigo-950 hover:bg-indigo-900 text-indigo-300 px-5 py-2.5 rounded-full border border-indigo-600/50 transition-all font-black uppercase tracking-wider cursor-pointer">
+                        🎯 Stress Test: 4 Acertos na Base
+                    </button>
+                </div>
+
+                <div id="simulacao-resultado" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-6 py-3.5 rounded-xl shadow-2xl font-black uppercase tracking-wide text-xs opacity-0 transition-opacity pointer-events-none z-50 border-l-4 border-indigo-500"></div>
+
+    </div>
+
+    <script>
+        const MATRIZES_COBERTURA = {
+            "8_6": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,4,5],[0,1,5,6,7]],
+            "9_12": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,5,6],[0,1,2,5,7],[0,5,6,7,8]],
+            "9_30": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,5,6],[0,1,2,5,7],[0,1,2,5,8],[0,1,2,6,7],[0,1,2,6,8],[0,1,2,7,8],[0,1,3,4,5],[0,1,3,4,6],[0,1,3,4,7],[0,1,3,4,8],[0,1,3,5,6],[0,1,3,5,7],[0,1,3,5,8],[0,1,4,6,8],[0,1,5,6,7],[0,2,4,7,8],[0,4,5,6,7],[1,2,4,5,7],[1,3,4,5,7],[2,3,5,6,8],[2,3,6,7,8]],
+            "10_18": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,3,9],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,4,9],[0,1,2,5,6],[0,1,2,5,7],[0,1,2,5,8],[0,1,2,5,9],[0,1,2,6,7],[0,1,2,6,8],[5,6,7,8,9]],
+            "12_36": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,3,9],[0,1,2,3,10],[0,1,2,3,11],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,4,9],[0,1,2,4,10],[0,1,2,4,11],[0,1,2,5,6],[0,1,2,5,7],[0,1,2,5,8],[0,1,2,5,9],[0,1,2,5,10],[0,1,2,5,11],[0,1,2,6,7],[0,1,2,6,8],[0,1,2,6,9],[0,1,2,6,10],[0,1,2,6,11],[0,1,2,7,8],[0,1,2,7,9],[0,1,2,7,10],[0,1,2,7,11],[0,1,2,8,9],[0,1,5,10,11],[0,1,6,7,8],[0,1,9,10,11],[2,3,4,10,11],[5,6,7,8,9]]
+        };
+
+        const INFO_GARANTIA = {
+            "8_6": "<strong>Cobertura Econômica (8 Dez. / 6 Jogos — R$ 18,00):</strong> Quando as 5 sorteadas caem nas 8 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>75,00% de chance de Quadra (4 pts)</strong>.",
+            "9_12": "<strong>Padrão Equilibrado (9 Dez. / 12 Jogos — R$ 36,00):</strong> Quando as 5 sorteadas caem nas 9 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>69,05% de chance de Quadra (4 pts)</strong>.",
+            "9_30": "<strong>GARANTIA CONDICIONAL DE QUADRA (9 Dez. / 30 Jogos — R$ 90,00):</strong> Quando as 5 sorteadas caem nas 9 dezenas, crava <strong>100,00% de garantia de pelo menos 1 Quadra (4 pts)</strong>.",
+            "10_18": "<strong>Cobertura Intermediária (10 Dez. / 18 Jogos — R$ 54,00):</strong> Quando as 5 bolas caem nas 10 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>59,13% de chance de Quadra (4 pts)</strong>.",
+            "12_36": "<strong>Cobertura Ampla (12 Dez. / 36 Jogos — R$ 108,00):</strong> Quando as 5 sorteadas caem nas 12 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>47,98% de chance de Quadra (4 pts)</strong>."
+        };
+
+        const BASE_FIXA_CONCURSOS = [
+            { concurso: 7173, dezenas: [1, 20, 48, 54, 63] },
+            { concurso: 7172, dezenas: [7, 19, 33, 58, 74] },
+            { concurso: 7171, dezenas: [12, 25, 41, 66, 79] },
+            { concurso: 7170, dezenas: [4, 15, 29, 52, 70] }
+        ];
+
+        let dezenasAtrasadas = [];
+        let sugestaoCompanheiros = [71];
+        let qtdeDezenasAtual = 9;
+        let qtdeJogosAtual = 12;
+        let jogosAtuais = [];
+        let historicoSorteios = [];
+        let ultimoConcursoNumero = 7173;
+        const MAX_DEZENAS = 80;
+        const VALOR_APOSTA = 3.00;
+
+        function getSorteiosManuais() {
+            try {
+                const raw = localStorage.getItem('quina_sorteios_manuais_v1');
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) { return []; }
+        }
+
+        function setSorteiosManuais(lista) {
+            localStorage.setItem('quina_sorteios_manuais_v1', JSON.stringify(lista));
+            atualizarResumoManuais();
+        }
+
+        function atualizarResumoManuais() {
+            const manuais = getSorteiosManuais();
+            const el = document.getElementById('resumoManuais');
+            if (!manuais.length) {
+                el.innerText = "Nenhum concurso manual salvo ainda.";
+                return;
+            }
+            const ordenados = [...manuais].sort((a, b) => b.concurso - a.concurso);
+            el.innerText = `${manuais.length} salvo(s) na memória (último manual: #${ordenados[0].concurso}).`;
+        }
+
+        function montarHistoricoCombinado(apiSorteios = []) {
+            const manuais = getSorteiosManuais().map(m => ({
+                concurso: Number(m.concurso),
+                dezenas: m
