@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quina Cobertura Real - Auto-Sync & Memória Manual</title>
+    <title>Quina Cobertura Real - Matrizes Otimizadas (Conc. 7173)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         input[type="number"]::-webkit-inner-spin-button, 
         input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-        .spinner { border: 3px solid rgba(255,255,255,.3); border-radius: 50%; border-top-color: #fff; width: 18px; height: 18px; animation: spin 1s ease-in-out infinite; display: inline-block; vertical-align: middle; margin-right: 8px;}
+        .spinner { border: 3px solid rgba(255,255,255,.3); border-radius: 50%; border-top-color: #fff; width: 20px; height: 20px; animation: spin 1s ease-in-out infinite; display: inline-block; vertical-align: middle; margin-right: 8px;}
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
@@ -19,62 +19,44 @@
         <div class="bg-gradient-to-r from-indigo-950 via-blue-900 to-violet-950 text-white p-7 rounded-2xl shadow-2xl border border-indigo-500/30 text-center relative overflow-hidden">
             <div class="relative z-10">
                 <div class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest mb-2">
-                    Auto-Sync ao Abrir • Memória Local • Aposta R$ 3,00
+                    Motor Combinatório de Cobertura Mínima • Aposta R$ 3,00
                 </div>
                 <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-2">QUINA <span class="text-indigo-300">COBERTURA REAL</span></h1>
-                <p class="text-indigo-100 font-medium text-sm sm:text-base">Matrizes Otimizadas (8 a 12 Dezenas) • Radar Diário (01 a 80) • Registro Manual</p>
+                <p class="text-indigo-100 font-medium text-sm sm:text-base">Matrizes Otimizadas (8 a 12 Dezenas) • Radar Pós-Concurso 7173 (29/11) • Números Companheiros</p>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
-            <!-- PAINEL ESQUERDO: RADAR DIÁRIO + CADASTRO MANUAL -->
-            <div class="bg-slate-900 p-5 rounded-2xl shadow-xl border border-slate-800 lg:col-span-1 flex flex-col justify-between space-y-5">
+            <!-- PAINEL ESQUERDO: RADAR DIÁRIO (01 A 80) -->
+            <div class="bg-slate-900 p-5 rounded-2xl shadow-xl border border-slate-800 lg:col-span-1 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <h2 class="font-black text-white flex items-center gap-2 text-lg">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            Radar Diário
-                        </h2>
-                        <span id="badgeUltimoConcurso" class="bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-[11px] font-black px-2.5 py-1 rounded-lg">
-                            Conc. #7173
-                        </span>
-                    </div>
-                    <div id="statusFonteRadar" class="text-[11px] text-slate-400 mb-3">
-                        Base ativa: Concurso 7173 (29/11/2026)
+                    <h2 class="font-black text-white mb-3 flex items-center gap-2 text-lg">
+                        <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Radar Diário (01 a 80)
+                    </h2>
+                    
+                    <div class="text-xs text-slate-300 mb-4 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700 leading-relaxed">
+                        Rastreia as dezenas mais atrasadas com base nos sorteios oficiais até o <strong class="text-indigo-300">Concurso 7173 (29/11/2026)</strong>.
                     </div>
                     
-                    <button type="button" id="btnAtualizarEstat" onclick="atualizarEstatisticas(false)" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3 rounded-xl transition-all shadow-md flex justify-center items-center cursor-pointer text-xs uppercase tracking-wider">
+                    <button type="button" id="btnAtualizarEstat" onclick="atualizarEstatisticas()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-3.5 rounded-xl transition-all shadow-md flex justify-center items-center cursor-pointer text-sm uppercase tracking-wider">
                         <span id="spinnerAtualizar" class="spinner hidden"></span>
-                        <span>Sincronizar Agora</span>
+                        <span>Sincronizar Atrasadas</span>
                     </button>
                     
-                    <div class="mt-4">
-                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2.5">ZONA QUENTE (MAIS ATRASADAS)</h3>
-                        <div id="listaAtrasadas" class="flex flex-wrap gap-1.5">
-                            <span class="text-xs text-slate-500 italic">Carregando radar...</span>
+                    <div class="mt-5">
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">ZONA QUENTE (MAIS ATRASADAS)</h3>
+                        <div id="listaAtrasadas" class="flex flex-wrap gap-2">
+                            <span class="text-xs text-slate-500 italic">Clique em Sincronizar ou Preencher...</span>
                         </div>
-                    </div>
-
-                    <!-- CADASTRO MANUAL DE NOVOS CONCURSOS -->
-                    <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-xs font-black text-indigo-300 uppercase tracking-widest">+ Salvar Sorteio Manual</h3>
-                            <button type="button" onclick="limparSorteiosManuais()" class="text-[10px] text-slate-400 hover:text-red-400 underline cursor-pointer">Limpar salvos</button>
-                        </div>
-                        <input type="number" id="manualConcursoNum" placeholder="Nº do concurso (ex: 7174)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 text-xs font-bold focus:outline-none focus:border-indigo-400">
-                        <input type="text" id="manualDezenas" placeholder="5 dezenas: 01, 20, 48, 54, 63" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 text-xs font-bold focus:outline-none focus:border-indigo-400">
-                        <button type="button" onclick="salvarSorteioManual()" class="w-full bg-slate-800 hover:bg-slate-700 border border-indigo-500/40 text-indigo-200 font-black py-2.5 rounded-xl transition cursor-pointer text-xs uppercase tracking-wider">
-                            💾 Salvar Concurso na Memória
-                        </button>
-                        <div id="resumoManuais" class="text-[11px] text-emerald-400 font-medium"></div>
                     </div>
 
                     <!-- ALERTA DE NÚMEROS COMPANHEIROS -->
                     <div id="boxCompanheiros" class="mt-5 p-3.5 rounded-xl bg-indigo-950/60 border border-indigo-500/40 text-xs space-y-2">
                         <div class="font-black text-indigo-300 uppercase tracking-wider">🔗 Gatilho de Companheiros:</div>
                         <div id="textoCompanheiros" class="text-slate-300 leading-relaxed">
-                            O <strong>63</strong> saiu no último sorteio → incluir <strong>71</strong>.
+                            O <strong>63</strong> saiu no Conc. 7173 (29/11). Sugestão de puxada: incluir <strong>71</strong> na base.
                         </div>
                         <button type="button" onclick="aplicarCompanheiros()" class="w-full bg-indigo-800/80 hover:bg-indigo-700 text-indigo-200 font-bold py-2 rounded-lg transition cursor-pointer text-[11px] uppercase tracking-wider">
                             + Inserir Companheiros no Volante
@@ -82,9 +64,12 @@
                     </div>
                 </div>
 
-                <div class="pt-3 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
-                    <div class="font-bold text-slate-300">Referência Inicial:</div>
+                <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+                    <div class="font-bold text-slate-300">Últimos Resultados Base:</div>
                     <div>• Conc. 7173 (29/11): <span class="text-indigo-300 font-bold">01 20 48 54 63</span></div>
+                    <div>• Conc. 7172 (27/11): 07 19 33 58 74</div>
+                    <div>• Conc. 7171 (26/11): 12 25 41 66 79</div>
+                    <div>• Conc. 7170 (25/11): 04 15 29 52 70</div>
                 </div>
             </div>
 
@@ -102,6 +87,7 @@
                     </select>
                 </div>
 
+                <!-- BANNER DE GARANTIA MATEMÁTICA DO MODO SELECIONADO -->
                 <div id="bannerGarantia" class="mb-5 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs font-medium flex items-center gap-3">
                     <span class="text-lg">🛡️</span>
                     <div id="textoGarantia"></div>
@@ -109,7 +95,7 @@
 
                 <div class="mb-5">
                     <p class="text-xs text-slate-400 font-bold mb-3 uppercase tracking-wider">1. Selecione suas dezenas (01 a 80) ou preencha pelo Radar:</p>
-                    <div id="input-container" class="grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-3"></div>
+                    <div id="input-container" class="grid grid-cols-5 sm:grid-cols-6 gap-2 sm:gap-3"></div>
                 </div>
 
                 <div class="flex flex-wrap gap-3 mb-6">
@@ -130,10 +116,11 @@
                         <h3 class="font-black text-white text-sm" id="tituloJogosGerados">Matriz Gerada:</h3>
                         <div class="flex gap-2">
                             <button type="button" onclick="copiarJogos()" class="text-xs bg-slate-700 hover:bg-slate-600 text-white px-3.5 py-2 rounded-lg font-bold transition uppercase tracking-wide cursor-pointer">📋 Copiar</button>
-                            <button type="button" onclick="salvarJogos()" class="text-xs bg-indigo-700 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-lg font-bold transition uppercase tracking-wide cursor-pointer">💾 Salvar Jogos</button>
+                            <button type="button" onclick="salvarJogos()" class="text-xs bg-indigo-700 hover:bg-indigo-600 text-white px-3.5 py-2 rounded-lg font-bold transition uppercase tracking-wide cursor-pointer">💾 Salvar</button>
                         </div>
                     </div>
 
+                    <!-- AUDITORIA RÁPIDA DE EQUILÍBRIO -->
                     <div id="auditoriaResumo" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
 
                     <div id="jogos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-mono text-center max-h-72 overflow-y-auto p-3.5 bg-slate-950 border border-slate-800 rounded-xl shadow-inner"></div>
@@ -172,27 +159,20 @@
 
     <script>
         const MATRIZES_COBERTURA = {
-            "8_6": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,4,5],[0,1,5,6,7]],
-            "9_12": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,5,6],[0,1,2,5,7],[0,5,6,7,8]],
-            "9_30": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,5,6],[0,1,2,5,7],[0,1,2,5,8],[0,1,2,6,7],[0,1,2,6,8],[0,1,2,7,8],[0,1,3,4,5],[0,1,3,4,6],[0,1,3,4,7],[0,1,3,4,8],[0,1,3,5,6],[0,1,3,5,7],[0,1,3,5,8],[0,1,4,6,8],[0,1,5,6,7],[0,2,4,7,8],[0,4,5,6,7],[1,2,4,5,7],[1,3,4,5,7],[2,3,5,6,8],[2,3,6,7,8]],
-            "10_18": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,3,9],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,4,9],[0,1,2,5,6],[0,1,2,5,7],[0,1,2,5,8],[0,1,2,5,9],[0,1,2,6,7],[0,1,2,6,8],[5,6,7,8,9]],
-            "12_36": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,3,7],[0,1,2,3,8],[0,1,2,3,9],[0,1,2,3,10],[0,1,2,3,11],[0,1,2,4,5],[0,1,2,4,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,4,9],[0,1,2,4,10],[0,1,2,4,11],[0,1,2,5,6],[0,1,2,5,7],[0,1,2,5,8],[0,1,2,5,9],[0,1,2,5,10],[0,1,2,5,11],[0,1,2,6,7],[0,1,2,6,8],[0,1,2,6,9],[0,1,2,6,10],[0,1,2,6,11],[0,1,2,7,8],[0,1,2,7,9],[0,1,2,7,10],[0,1,2,7,11],[0,1,2,8,9],[0,1,5,10,11],[0,1,6,7,8],[0,1,9,10,11],[2,3,4,10,11],[5,6,7,8,9]]
+            "8_6": [[0,1,2,3,4],[0,1,5,6,7],[0,2,4,5,6],[1,2,3,6,7],[1,3,4,5,7],[2,3,4,5,6]],
+            "9_12": [[0,1,2,3,4],[0,1,2,5,6],[0,1,3,7,8],[0,2,4,7,8],[0,3,5,6,7],[0,4,5,6,8],[1,2,3,5,8],[1,2,4,6,7],[1,3,4,6,8],[1,4,5,7,8],[2,3,4,5,7],[2,3,6,7,8]],
+            "9_30": [[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,6],[0,1,2,4,7],[0,1,2,4,8],[0,1,2,5,6],[0,1,2,7,8],[0,1,3,4,7],[0,1,3,5,8],[0,1,3,6,8],[0,1,4,5,6],[0,1,4,5,8],[0,1,5,6,7],[0,2,3,4,6],[0,2,3,5,7],[0,2,3,7,8],[0,2,4,5,7],[0,2,4,5,8],[0,2,5,6,8],[0,2,6,7,8],[0,3,4,5,6],[0,3,4,6,7],[0,3,4,7,8],[0,3,5,6,7],[0,4,6,7,8],[1,2,3,4,5],[1,2,3,6,7],[1,2,4,6,8],[1,3,5,7,8],[2,3,4,5,8]],
+            "10_18": [[0,1,2,3,4],[0,1,2,5,6],[0,1,3,7,8],[0,1,4,8,9],[0,2,3,6,9],[0,2,4,7,8],[0,3,5,7,9],[0,4,5,6,8],[0,5,6,7,8],[1,2,3,7,9],[1,2,4,6,8],[1,3,4,5,6],[1,3,5,8,9],[1,4,5,7,9],[1,6,7,8,9],[2,3,4,5,8],[2,3,5,6,7],[2,4,6,7,9]],
+            "12_36": [[0,1,2,3,4],[0,1,2,5,6],[0,1,3,7,8],[0,1,4,9,10],[0,1,5,9,11],[0,2,3,9,11],[0,2,4,7,10],[0,2,6,8,11],[0,3,5,6,10],[0,3,6,7,9],[0,4,5,8,11],[0,4,6,7,8],[0,7,8,10,11],[1,2,3,8,10],[1,2,4,6,9],[1,2,7,9,11],[1,3,4,5,7],[1,3,6,9,10],[1,4,8,10,11],[1,5,6,7,11],[1,5,7,8,10],[2,3,4,6,11],[2,3,5,7,10],[2,3,6,7,8],[2,4,5,8,9],[2,5,6,9,10],[2,5,8,10,11],[3,4,6,8,10],[3,4,7,9,11],[3,5,8,9,11],[3,7,9,10,11],[4,5,6,7,10],[4,5,9,10,11],[4,6,8,9,11],[5,6,7,8,9],[6,7,8,10,11]]
         };
 
         const INFO_GARANTIA = {
-            "8_6": "<strong>Cobertura Econômica (8 Dez. / 6 Jogos — R$ 18,00):</strong> Quando as 5 sorteadas caem nas 8 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>75,00% de chance de Quadra (4 pts)</strong>.",
-            "9_12": "<strong>Padrão Equilibrado (9 Dez. / 12 Jogos — R$ 36,00):</strong> Quando as 5 sorteadas caem nas 9 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>69,05% de chance de Quadra (4 pts)</strong>.",
-            "9_30": "<strong>GARANTIA CONDICIONAL DE QUADRA (9 Dez. / 30 Jogos — R$ 90,00):</strong> Quando as 5 sorteadas caem nas 9 dezenas, crava <strong>100,00% de garantia de pelo menos 1 Quadra (4 pts)</strong>.",
-            "10_18": "<strong>Cobertura Intermediária (10 Dez. / 18 Jogos — R$ 54,00):</strong> Quando as 5 bolas caem nas 10 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>59,13% de chance de Quadra (4 pts)</strong>.",
-            "12_36": "<strong>Cobertura Ampla (12 Dez. / 36 Jogos — R$ 108,00):</strong> Quando as 5 sorteadas caem nas 12 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>47,98% de chance de Quadra (4 pts)</strong>."
+            "8_6": "<strong>Cobertura Econômica (8 Dez. / 6 Jogos — R$ 18,00):</strong> Quando as 5 sorteadas caem nas 8 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>75,00% de chance de Quadra (4 pts)</strong> (economia de 89,3% vs. desdobramento de R$ 168).",
+            "9_12": "<strong>Padrão Equilibrado (9 Dez. / 12 Jogos — R$ 36,00):</strong> Quando as 5 sorteadas caem nas 9 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>69,05% de chance de Quadra (4 pts)</strong> (economia de 90,5% vs. R$ 378).",
+            "9_30": "<strong>GARANTIA CONDICIONAL DE QUADRA (9 Dez. / 30 Jogos — R$ 90,00):</strong> <em>Sempre que</em> as 5 sorteadas caírem dentro das suas 9 dezenas, crava <strong>100,00% de garantia de pelo menos 1 cartão com Quadra (4 pts)</strong>.",
+            "10_18": "<strong>Cobertura Intermediária (10 Dez. / 18 Jogos — R$ 54,00):</strong> Quando as 5 bolas caem nas 10 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>59,13% de chance de Quadra (4 pts)</strong> (economia de 92,9% vs. R$ 756).",
+            "12_36": "<strong>Cobertura Ampla (12 Dez. / 36 Jogos — R$ 108,00):</strong> Quando as 5 sorteadas caem nas 12 dezenas, garante <strong>100,00% de Terno (3 pts)</strong> e <strong>47,98% de chance de Quadra (4 pts)</strong> (economia de 95,5% vs. R$ 2.376)."
         };
-
-        const BASE_FIXA_CONCURSOS = [
-            { concurso: 7173, dezenas: [1, 20, 48, 54, 63] },
-            { concurso: 7172, dezenas: [7, 19, 33, 58, 74] },
-            { concurso: 7171, dezenas: [12, 25, 41, 66, 79] },
-            { concurso: 7170, dezenas: [4, 15, 29, 52, 70] }
-        ];
 
         let dezenasAtrasadas = [];
         let sugestaoCompanheiros = [71];
@@ -200,35 +180,377 @@
         let qtdeJogosAtual = 12;
         let jogosAtuais = [];
         let historicoSorteios = [];
-        let ultimoConcursoNumero = 7173;
         const MAX_DEZENAS = 80;
         const VALOR_APOSTA = 3.00;
 
-        function getSorteiosManuais() {
-            try {
-                const raw = localStorage.getItem('quina_sorteios_manuais_v1');
-                const arr = raw ? JSON.parse(raw) : [];
-                return Array.isArray(arr) ? arr : [];
-            } catch (e) { return []; }
-        }
+        // Resultados oficiais atualizados até o Concurso 7173 (29/11/2026)
+        const CONCURSO_7173 = [1, 20, 48, 54, 63]; // 29/11/2026
+        const CONCURSO_7172 = [7, 19, 33, 58, 74];
+        const CONCURSO_7171 = [12, 25, 41, 66, 79];
+        const CONCURSO_7170 = [4, 15, 29, 52, 70];
 
-        function setSorteiosManuais(lista) {
-            localStorage.setItem('quina_sorteios_manuais_v1', JSON.stringify(lista));
-            atualizarResumoManuais();
-        }
+        const BASE_OFICIAL_RECENTE = [
+            CONCURSO_7173,
+            CONCURSO_7172,
+            CONCURSO_7171,
+            CONCURSO_7170
+        ];
 
-        function atualizarResumoManuais() {
-            const manuais = getSorteiosManuais();
-            const el = document.getElementById('resumoManuais');
-            if (!manuais.length) {
-                el.innerText = "Nenhum concurso manual salvo ainda.";
-                return;
+        window.onload = () => {
+            mudarModo();
+            const saved = localStorage.getItem('quina_cobertura_real_v1');
+            if(saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    if(data.modo) document.getElementById('tipoFechamento').value = data.modo;
+                    mudarModo();
+                    
+                    const inputs = document.querySelectorAll('.dezenas');
+                    data.dezenas.forEach((d, i) => { if(inputs[i]) inputs[i].value = d || ''; });
+                    
+                    if(data.jogos && data.jogos.length > 0) {
+                        renderJogos(data.jogos);
+                        mostrarToast("Matriz da Quina carregada da memória!", "success");
+                    }
+                } catch(e) {}
             }
-            const ordenados = [...manuais].sort((a, b) => b.concurso - a.concurso);
-            el.innerText = `${manuais.length} salvo(s) na memória (último manual: #${ordenados[0].concurso}).`;
+        };
+
+        function mostrarToast(msg, type="info") {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = `fixed bottom-6 right-6 px-6 py-3.5 rounded-xl shadow-2xl font-black uppercase tracking-wide text-xs transition-opacity z-50 border-l-4 ${type === 'error' ? 'bg-red-600 border-red-900' : type === 'success' ? 'bg-emerald-600 border-emerald-900' : 'bg-slate-800 border-indigo-500'} text-white opacity-100`;
+            setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('opacity-0'); }, 4000);
         }
 
-        function montarHistoricoCombinado(apiSorteios = []) {
-            const manuais = getSorteiosManuais().map(m => ({
-                concurso: Number(m.concurso),
-                dezenas: m
+        function atualizarGatilhoCompanheiros(ultimoSorteio) {
+            let comps = [];
+            let msgs = [];
+            if (ultimoSorteio.includes(63)) {
+                comps.push(71);
+                msgs.push("<strong>63</strong> saiu no último sorteio → incluir <strong>71</strong>");
+            }
+            if (ultimoSorteio.includes(49)) {
+                comps.push(33, 44);
+                msgs.push("<strong>49</strong> saiu no último sorteio → incluir <strong>33 e 44</strong>");
+            }
+            if (comps.length === 0) {
+                comps = [63, 71];
+                msgs.push("Par clássico disponível: <strong>63 e 71</strong>");
+            }
+            sugestaoCompanheiros = [...new Set(comps)];
+            document.getElementById('textoCompanheiros').innerHTML = msgs.join("<br>") + ".";
+        }
+
+        function aplicarCompanheiros() {
+            const inputs = document.querySelectorAll('.dezenas');
+            let atuais = Array.from(inputs).map(i => parseInt(i.value)).filter(n => !isNaN(n));
+            let inseridos = 0;
+
+            sugestaoCompanheiros.forEach(num => {
+                if (!atuais.includes(num)) {
+                    const vazio = Array.from(inputs).find(i => !i.value);
+                    if (vazio) {
+                        vazio.value = num;
+                        atuais.push(num);
+                        vazio.classList.add('bg-indigo-900', 'border-indigo-400');
+                        setTimeout(() => vazio.classList.remove('bg-indigo-900', 'border-indigo-400'), 1800);
+                        inseridos++;
+                    }
+                }
+            });
+
+            if (inseridos > 0) {
+                mostrarToast(`${inseridos} dezena(s) companheira(s) inserida(s)!`, "success");
+            } else {
+                mostrarToast("Companheiros já incluídos ou volante cheio.", "info");
+            }
+        }
+
+        async function atualizarEstatisticas() {
+            const btn = document.getElementById('btnAtualizarEstat');
+            const spinner = document.getElementById('spinnerAtualizar');
+            
+            spinner.classList.remove('hidden');
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.querySelector('span:last-child').innerText = 'Sincronizando...';
+
+            let carregouSucesso = false;
+            let ultimoConcursoAPI = 0;
+
+            try {
+                const res = await fetch('https://loteriascaixa-api.herokuapp.com/api/quina');
+                if (res.ok) {
+                    const dados = await res.json();
+                    if (Array.isArray(dados) && dados.length > 0) {
+                        ultimoConcursoAPI = Number(dados[0].concurso || 0);
+                        historicoSorteios = dados.slice(0, 80).map(c => c.dezenas.map(Number));
+                        carregouSucesso = true;
+                    }
+                }
+            } catch (e) {}
+
+            if (!carregouSucesso) {
+                try {
+                    const res = await fetch('https://api.guicors.workers.dev/?url=https://servicebus2.caixa.gov.br/portaldeloterias/api/quina');
+                    if (res.ok) {
+                        const dados = await res.json();
+                        if(dados.listaDezenas) {
+                            ultimoConcursoAPI = Number(dados.numero || 0);
+                            historicoSorteios = [dados.listaDezenas.map(Number), ...BASE_OFICIAL_RECENTE];
+                            carregouSucesso = true;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (carregouSucesso) {
+                if (ultimoConcursoAPI > 0 && ultimoConcursoAPI < 7173) {
+                    historicoSorteios = [...BASE_OFICIAL_RECENTE, ...historicoSorteios];
+                }
+                atualizarGatilhoCompanheiros(historicoSorteios[0]);
+                calcularAtrasadas();
+                mostrarToast("Radar Quina atualizado pós-Concurso 7173 (29/11)!", "success");
+            } else {
+                historicoSorteios = BASE_OFICIAL_RECENTE;
+                atualizarGatilhoCompanheiros(historicoSorteios[0]);
+                calcularAtrasadas();
+                mostrarToast("Radar carregado com base oficial até Conc. 7173 (29/11)!", "info");
+            }
+
+            spinner.classList.add('hidden');
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            btn.querySelector('span:last-child').innerText = 'Sincronizar Atrasadas';
+        }
+
+        function calcularAtrasadas() {
+            let ultimasVezesSorteada = {};
+            for (let i = 1; i <= MAX_DEZENAS; i++) ultimasVezesSorteada[i] = 999;
+
+            historicoSorteios.forEach((sorteio, indexAtraso) => {
+                sorteio.forEach(dezena => {
+                    if (ultimasVezesSorteada[dezena] === 999) ultimasVezesSorteada[dezena] = indexAtraso;
+                });
+            });
+
+            dezenasAtrasadas = Object.keys(ultimasVezesSorteada)
+                .map(Number)
+                .sort((a, b) => ultimasVezesSorteada[b] - ultimasVezesSorteada[a] || a - b);
+
+            renderListaAtrasadas();
+        }
+
+        function renderListaAtrasadas() {
+            const lista = document.getElementById('listaAtrasadas');
+            lista.innerHTML = dezenasAtrasadas.slice(0, 15).map((d, i) => {
+                let colorClass = i < 5 ? 'bg-red-600 text-white border-red-400 shadow-md' : i < 10 ? 'bg-indigo-700 text-white border-indigo-500' : 'bg-slate-800 text-slate-300 border-slate-700';
+                return `<span class="px-2.5 py-1 rounded-lg text-xs font-black border ${colorClass}">${d.toString().padStart(2, '0')}</span>`;
+            }).join('');
+        }
+
+        function mudarModo() {
+            const modo = document.getElementById('tipoFechamento').value;
+            const [dez, jogos] = modo.split('_').map(Number);
+            qtdeDezenasAtual = dez;
+            qtdeJogosAtual = jogos;
+
+            document.getElementById('textoGarantia').innerHTML = INFO_GARANTIA[modo] || "";
+
+            const container = document.getElementById('input-container');
+            container.innerHTML = '';
+            container.className = "grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-3";
+
+            for(let i=0; i<qtdeDezenasAtual; i++) {
+                container.innerHTML += `<input type="number" class="dezenas w-full p-2.5 sm:p-3 bg-slate-800 border-2 border-slate-700 rounded-xl text-center text-base sm:text-lg font-black text-white focus:border-indigo-500 focus:outline-none transition-all" min="1" max="80" placeholder="--">`;
+            }
+            document.getElementById('areaResultados').classList.add('hidden');
+            document.getElementById('painelSimulador').classList.add('hidden');
+            jogosAtuais = [];
+        }
+
+        function limparInputs() {
+            document.querySelectorAll('.dezenas').forEach(i => {
+                i.value = '';
+                i.classList.remove('bg-indigo-900', 'border-indigo-500');
+            });
+            document.getElementById('areaResultados').classList.add('hidden');
+            document.getElementById('painelSimulador').classList.add('hidden');
+            jogosAtuais = [];
+        }
+
+        async function completarComAtrasadas() {
+            if(dezenasAtrasadas.length === 0) await atualizarEstatisticas();
+
+            const inputs = document.querySelectorAll('.dezenas');
+            let dezenasManuais = Array.from(inputs).map(i => parseInt(i.value)).filter(n => !isNaN(n));
+            
+            if(new Set(dezenasManuais).size !== dezenasManuais.length) {
+                return mostrarToast("Existem dezenas repetidas no volante.", "error");
+            }
+
+            let indexAtrasadas = 0;
+            let completadas = 0;
+
+            inputs.forEach(input => {
+                if(!input.value) {
+                    while (dezenasManuais.includes(dezenasAtrasadas[indexAtrasadas]) && indexAtrasadas < dezenasAtrasadas.length) {
+                        indexAtrasadas++;
+                    }
+                    if(indexAtrasadas < dezenasAtrasadas.length) {
+                        const num = dezenasAtrasadas[indexAtrasadas];
+                        input.value = num;
+                        dezenasManuais.push(num); 
+                        input.classList.add('bg-indigo-900', 'border-indigo-500');
+                        setTimeout(() => input.classList.remove('bg-indigo-900', 'border-indigo-500'), 1800);
+                        indexAtrasadas++;
+                        completadas++;
+                    }
+                }
+            });
+            if(completadas > 0) mostrarToast(`${completadas} dezenas preenchidas pelo Radar!`, "success");
+        }
+
+        function gerarJogos() {
+            const dezenas = Array.from(document.querySelectorAll('.dezenas')).map(i => parseInt(i.value)).filter(n => !isNaN(n) && n >= 1 && n <= MAX_DEZENAS);
+            
+            if (dezenas.length !== qtdeDezenasAtual) return mostrarToast(`Preencha todas as ${qtdeDezenasAtual} dezenas (01 a 80).`, "error");
+            if(new Set(dezenas).size !== qtdeDezenasAtual) return mostrarToast("Existem números repetidos.", "error");
+
+            const baseOrdenada = [...dezenas].sort((a, b) => a - b);
+            const modo = document.getElementById('tipoFechamento').value;
+            const matrizCanonica = MATRIZES_COBERTURA[modo];
+
+            jogosAtuais = matrizCanonica.map(indices => indices.map(idx => baseOrdenada[idx]));
+
+            renderJogos(jogosAtuais);
+            mostrarToast(`Cobertura real de ${jogosAtuais.length} jogos gerada!`, "success");
+        }
+
+        function renderJogos(jogos) {
+            jogosAtuais = jogos;
+            const container = document.getElementById('jogos-container');
+            const custo = (jogos.length * VALOR_APOSTA).toFixed(2).replace('.', ',');
+            document.getElementById('tituloJogosGerados').innerText = `Talonário Quina (${jogos.length} jogos | R$ ${custo})`;
+            
+            const imparesList = jogos.map(j => j.filter(n => n % 2 === 1).length);
+            const somasList = jogos.map(j => j.reduce((a, b) => a + b, 0));
+            const mediaSoma = (somasList.reduce((a, b) => a + b, 0) / jogos.length).toFixed(1);
+            const faixaIdealImpares = imparesList.filter(x => x >= 2 && x <= 3).length;
+
+            document.getElementById('auditoriaResumo').innerHTML = `
+                <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700">
+                    <div class="text-slate-400">Ímpares (2 ou 3)</div>
+                    <div class="font-black text-emerald-400 text-sm">${faixaIdealImpares}/${jogos.length} jogos</div>
+                </div>
+                <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700">
+                    <div class="text-slate-400">Soma Média</div>
+                    <div class="font-black text-indigo-300 text-sm">${mediaSoma}</div>
+                </div>
+                <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700">
+                    <div class="text-slate-400">Investimento (R$ 3,00)</div>
+                    <div class="font-black text-white text-sm">R$ ${custo}</div>
+                </div>
+            `;
+
+            container.innerHTML = jogos.map((j, i) => `
+                <div class="p-2.5 bg-slate-900 rounded-lg border border-slate-800 hover:border-indigo-500/50 transition-all flex justify-between items-center gap-2">
+                    <span class="bg-indigo-900/60 text-indigo-300 border border-indigo-700/50 font-bold px-2 py-0.5 rounded text-xs shrink-0">J-${String(i+1).padStart(2, '0')}</span>
+                    <span class="font-black text-slate-200 text-xs tracking-widest">${j.map(n => String(n).padStart(2, '0')).join(' ')}</span>
+                </div>
+            `).join('');
+            document.getElementById('areaResultados').classList.remove('hidden');
+            document.getElementById('painelSimulador').classList.remove('hidden');
+        }
+
+        function copiarJogos() {
+            if (!jogosAtuais || jogosAtuais.length === 0) return;
+            const texto = jogosAtuais.map((j, i) => `J-${String(i+1).padStart(2, '0')}: ${j.map(n => String(n).padStart(2, '0')).join(' ')}`).join('\n');
+            navigator.clipboard.writeText(texto).then(() => {
+                mostrarToast("Todos os jogos da Quina copiados!", "success");
+            });
+        }
+
+        function salvarJogos() {
+            if (!jogosAtuais || jogosAtuais.length === 0) return mostrarToast("Gere a matriz primeiro.", "error");
+            const dezenas = Array.from(document.querySelectorAll('.dezenas')).map(i => parseInt(i.value) || null);
+            const modo = document.getElementById('tipoFechamento').value;
+            localStorage.setItem('quina_cobertura_real_v1', JSON.stringify({ modo: modo, qtde: qtdeDezenasAtual, dezenas: dezenas, jogos: jogosAtuais }));
+            mostrarToast("Matriz da Quina salva na memória!", "success");
+        }
+
+        function simularSorteioManual() {
+            const input = document.getElementById('resultado-input').value;
+            const res = input.split(/[\s,;-]+/).map(n => parseInt(n.trim())).filter(n => !isNaN(n) && n >= 1 && n <= MAX_DEZENAS);
+            const unicos = [...new Set(res)];
+            
+            if(unicos.length !== 5) return mostrarToast("Informe exatamente 5 dezenas diferentes (01 a 80).", "error");
+            executarSimulacao(unicos.sort((a,b)=>a-b), null);
+        }
+
+        function testarGarantiaAutomatica(acertosNaBase) {
+            const dezenas = Array.from(document.querySelectorAll('.dezenas')).map(i => parseInt(i.value)).filter(n => !isNaN(n));
+            if (dezenas.length !== qtdeDezenasAtual) return mostrarToast("Preencha o volante primeiro.", "error");
+
+            const baseSet = new Set(dezenas);
+            const fora = [];
+            for (let n = 1; n <= 80; n++) {
+                if (!baseSet.has(n)) fora.push(n);
+            }
+
+            let embBase = [...dezenas].sort(() => 0.5 - Math.random());
+            let embFora = [...fora].sort(() => 0.5 - Math.random());
+
+            let simSorteado = [
+                ...embBase.slice(0, acertosNaBase),
+                ...embFora.slice(0, 5 - acertosNaBase)
+            ].sort((a, b) => a - b);
+            
+            document.getElementById('resultado-input').value = simSorteado.map(n => String(n).padStart(2, '0')).join(', ');
+            executarSimulacao(simSorteado, acertosNaBase);
+        }
+
+        function executarSimulacao(res, stressMode = null) {
+            if(!jogosAtuais || jogosAtuais.length === 0) return;
+
+            let pr = {quina:0, quadra:0, terno:0, duque:0};
+            let html = "";
+
+            jogosAtuais.forEach((jogo, i) => {
+                const acertos = jogo.filter(n => res.includes(n));
+                const q = acertos.length;
+                
+                if(q >= 2) {
+                    let cor = q===5 ? "bg-emerald-600 border-emerald-400 text-white shadow-lg" : q===4 ? "bg-indigo-600 border-indigo-400 text-white" : q===3 ? "bg-blue-900 border-blue-500 text-white" : "bg-slate-800 border-slate-700 text-slate-300";
+                    let label = q===5 ? "🏆 QUINA (5 PTS)" : q===4 ? "⭐ QUADRA (4 PTS)" : q===3 ? "TERNO (3 PTS)" : "DUQUE (2 PTS)";
+                    
+                    if(q===5) pr.quina++;
+                    if(q===4) pr.quadra++;
+                    if(q===3) pr.terno++;
+                    if(q===2) pr.duque++;
+
+                    html += `<div class="p-3 rounded-xl border ${cor} font-black flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
+                        <span class="opacity-75">J-${String(i+1).padStart(2, '0')}</span>
+                        <span class="tracking-widest text-center">${jogo.map(n => res.includes(n) ? `<span class="text-yellow-300 underline underline-offset-4 decoration-2">${String(n).padStart(2, '0')}</span>` : String(n).padStart(2, '0')).join(' ')}</span>
+                        <span class="px-3 py-1 bg-black/40 rounded-lg tracking-wider shrink-0">${label}</span>
+                    </div>`;
+                }
+            });
+
+            const acertosNoGrupo = dezenasBaseNoGrupo(res);
+            let resumoHeader = stressMode ? `⚡ STRESS TEST (${stressMode} acertos na base):` : `CONFERÊNCIA (${acertosNoGrupo} acertos na sua base):`;
+
+            let resumo = `<div class="p-5 bg-slate-800 border-2 border-indigo-500/60 text-indigo-300 rounded-2xl font-black text-center text-sm shadow-xl">
+                <div class="text-xs uppercase tracking-widest text-slate-400 mb-1.5">${resumoHeader}</div>
+                <div class="text-base sm:text-lg text-white tracking-wide">${pr.quina}x Quina • ${pr.quadra}x Quadra • ${pr.terno}x Terno • ${pr.duque}x Duque</div>
+            </div>`;
+
+            document.getElementById('simulacao-resultado').innerHTML = (pr.quina + pr.quadra + pr.terno + pr.duque > 0) ? (resumo + html) : `<div class="text-center text-slate-500 font-bold p-6 border-2 border-dashed border-slate-800 rounded-2xl uppercase tracking-widest text-xs">Nenhum bilhete atingiu Duque nesta simulação.</div>`;
+        }
+
+        function dezenasBaseNoGrupo(res) {
+            const dezenas = Array.from(document.querySelectorAll('.dezenas')).map(i => parseInt(i.value)).filter(n => !isNaN(n));
+            return dezenas.filter(n => res.includes(n)).length;
+        }
+    </script>
+</body>
+</html>
